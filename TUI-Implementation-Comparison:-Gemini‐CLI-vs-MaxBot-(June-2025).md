@@ -1,14 +1,14 @@
-# TUI Implementation Comparison: Gemini-CLI vs MaxBot
+# TUI Implementation Comparison: Gemini-CLI vs MaxBot <!-- omit in toc -->
 
 **Date:** June 29, 2025  
 **Analysis Type:** Terminal User Interface Implementation Comparison  
 **Subject:** Gemini-CLI (TypeScript/React) vs MaxBot (C#/.NET)
 
-## Executive Summary
+## 1. Executive Summary
 
 This case study compares two terminal-based AI chat applications: Gemini-CLI (a mature TypeScript/React implementation) and MaxBot (a prototype C#/.NET implementation). Both applications provide similar core functionality but differ significantly in implementation approach, feature completeness, and technical architecture.
 
-## Technology Stack Comparison
+## 2. Technology Stack Comparison
 
 | Aspect | Gemini-CLI | MaxBot |
 |--------|------------|---------|
@@ -20,7 +20,7 @@ This case study compares two terminal-based AI chat applications: Gemini-CLI (a 
 | **AI Integration** | Custom Gemini API client | Microsoft.Extensions.AI |
 | **Architecture** | Component-based React | Service-oriented with DI |
 
-## Feature Comparison Matrix
+## 3. Feature Comparison Matrix
 
 | Feature | Gemini-CLI | MaxBot | Gap Analysis |
 |---------|------------|---------|--------------|
@@ -36,9 +36,9 @@ This case study compares two terminal-based AI chat applications: Gemini-CLI (a 
 | **Error Handling** | ✅ Detailed console | ✅ Basic logging | Moderate gap |
 | **Memory Management** | ✅ GEMINI.md files | ❌ Config only | Major gap |
 
-## Architecture Comparison
+## 4. Architecture Comparison
 
-### Gemini-CLI Architecture
+### 4.1. Gemini-CLI Architecture
 ```
 React App
 ├── useGeminiStream (streaming)
@@ -49,7 +49,7 @@ React App
 └── Static/Dynamic Rendering
 ```
 
-### MaxBot Architecture
+### 4.2. MaxBot Architecture
 ```
 FlexColumnTuiApp
 ├── IAppService (business logic)
@@ -59,7 +59,7 @@ FlexColumnTuiApp
 └── ScrollbackTerminal (rendering)
 ```
 
-## Visual Design Comparison
+## 5. Visual Design Comparison
 
 | Element | Gemini-CLI | MaxBot |
 |---------|------------|---------|
@@ -70,7 +70,7 @@ FlexColumnTuiApp
 | **Tool Display** | Bordered groups, icons | Simple progress text |
 | **Cursor** | Blinking inverse | `[blink]▋[/]` |
 
-## Input Handling Comparison
+## 6. Input Handling Comparison
 
 | Capability | Gemini-CLI | MaxBot |
 |------------|------------|---------|
@@ -81,7 +81,7 @@ FlexColumnTuiApp
 | **External Editor** | ✅ Integrated | ❌ |
 | **Text Selection** | ✅ Advanced | ❌ |
 
-## Performance & Responsiveness
+## 7. Performance & Responsiveness
 
 | Metric | Gemini-CLI | MaxBot |
 |--------|------------|---------|
@@ -91,7 +91,7 @@ FlexColumnTuiApp
 | **Rendering** | React reconciliation | Direct console writes |
 | **Cross-platform** | Node.js platforms | .NET supported platforms |
 
-## Code Quality & Maintainability
+## 8. Code Quality & Maintainability
 
 | Aspect | Gemini-CLI | MaxBot |
 |--------|------------|---------|
@@ -101,27 +101,27 @@ FlexColumnTuiApp
 | **Error Handling** | Try-catch + React boundaries | Result<T> pattern |
 | **Dependency Management** | npm/yarn | NuGet packages |
 
-## User Experience Assessment
+## 9. User Experience Assessment
 
-### Gemini-CLI Strengths
+### 9.1. Gemini-CLI Strengths
 - **Rich Input Experience**: Multi-line editing, autocomplete, external editor
 - **Visual Polish**: Comprehensive theming, rich markdown rendering
 - **Advanced Features**: Shell mode, tool approval workflow, memory management
 - **Mature Ecosystem**: Extensive React/Ink component library
 
-### MaxBot Strengths
+### 9.2. MaxBot Strengths
 - **Performance**: Faster startup, lower memory usage
 - **Native Feel**: Direct console integration, responsive input
 - **Clean Architecture**: Service-oriented design, dependency injection
 - **Cross-platform**: .NET runtime advantages
 
-### User Experience Gaps in MaxBot
+### 9.3. User Experience Gaps in MaxBot
 1. **Input Limitations**: Single-line only, no autocomplete UI
 2. **Feature Completeness**: Missing shell mode, themes, external editor
 3. **Visual Simplicity**: Basic styling compared to rich Gemini-CLI UI
 4. **Tool Integration**: Less sophisticated tool approval workflow
 
-## Development Velocity Comparison
+## 10. Development Velocity Comparison
 
 | Factor | Gemini-CLI | MaxBot |
 |--------|------------|---------|
@@ -131,24 +131,24 @@ FlexColumnTuiApp
 | **Build System** | npm scripts | MSBuild + dotnet CLI |
 | **Deployment** | Node.js bundle | Native AOT executable |
 
-## Recommendations for MaxBot
+## 11. Recommendations for MaxBot
 
-### Priority 1 (Critical Gaps)
+### 11.1. Priority 1 (Critical Gaps)
 1. **Multi-line Input Support**: Implement text buffer similar to Gemini-CLI's TextBuffer
 2. **File Autocomplete**: Add dropdown suggestions for @ file paths
 3. **External Editor Integration**: Implement Ctrl+E for external editing
 
-### Priority 2 (Important Features)
+### 11.2. Priority 2 (Important Features)
 1. **Shell Mode**: Add ! prefix toggle for direct command execution
 2. **Tool Approval Workflow**: Interactive confirmation for tool execution
 3. **Theme System**: Multiple color schemes and customization
 
-### Priority 3 (Polish & Enhancement)
+### 11.3. Priority 3 (Polish & Enhancement)
 1. **Rich Markdown Rendering**: Syntax highlighting and formatting
 2. **Memory Management**: GEMINI.md or similar context file support
 3. **Advanced Error Display**: Detailed console messages and debugging
 
-## Conclusion
+## 12. Conclusion
 
 MaxBot demonstrates a solid foundation with excellent performance characteristics and clean architecture. However, it currently lacks many of the advanced features that make Gemini-CLI a polished, production-ready tool. The primary gaps are in input handling sophistication, feature completeness, and visual polish.
 
