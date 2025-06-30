@@ -1,33 +1,33 @@
-# MaxBot Development Recommendations
+# MaxBot Development Recommendations <!-- omit in toc -->
 
 **Date:** June 29, 2025  
 **Analysis Based On:** Gemini-CLI vs MaxBot TUI Implementation Comparison  
 **Target:** MaxBot Development Team
 
-## Executive Summary
+## 1. Executive Summary
 
 MaxBot demonstrates strong architectural foundations with excellent performance characteristics, but currently operates at approximately 60% feature parity with Gemini-CLI. This report outlines a prioritized roadmap to close critical UX gaps while leveraging MaxBot's .NET advantages.
 
-## Current State Assessment
+## 2. Current State Assessment
 
-### Strengths
+### 2.1. Strengths
 - **Performance**: 2.5x faster startup, 50% lower memory usage than Gemini-CLI
 - **Architecture**: Clean service-oriented design with dependency injection
 - **Cross-platform**: Native .NET runtime advantages
 - **Code Quality**: Strong typing, Result<T> pattern, comprehensive testing
 
-### Critical Gaps
+### 2.2. Critical Gaps
 - Single-line input limitation (vs multi-line in Gemini-CLI)
 - No file path autocomplete UI
 - Missing external editor integration
 - Basic tool execution without approval workflow
 - Limited visual polish and theming
 
-## Development Roadmap
+## 3. Development Roadmap
 
-### Phase 1: Critical UX Foundations (Sprint 1-2)
+### 3.1. Phase 1: Critical UX Foundations (Sprint 1-2)
 
-#### 1. Multi-line Input System
+#### 3.1.1. Multi-line Input System
 **Priority:** Critical  
 **Effort:** 2-3 weeks  
 **Impact:** High
@@ -52,7 +52,7 @@ public class TextBuffer
 - Visual line wrapping and scrolling
 - Integration with existing AdvancedKeyboardHandler
 
-#### 2. File Path Autocomplete
+#### 3.1.2. File Path Autocomplete
 **Priority:** Critical  
 **Effort:** 2-3 weeks  
 **Impact:** High
@@ -79,7 +79,7 @@ public class AutocompleteUI
 - Keyboard navigation (up/down arrows, tab completion)
 - Integration with @ file path syntax
 
-#### 3. External Editor Integration
+#### 3.1.3. External Editor Integration
 **Priority:** Critical  
 **Effort:** 1-2 weeks  
 **Impact:** Medium-High
@@ -100,9 +100,9 @@ public class ExternalEditorService
 - Temporary file management
 - Error handling for editor failures
 
-### Phase 2: Advanced Features (Sprint 3-4)
+### 3.2. Phase 2: Advanced Features (Sprint 3-4)
 
-#### 4. Shell Mode Implementation
+#### 3.2.1. Shell Mode Implementation
 **Priority:** High  
 **Effort:** 1-2 weeks  
 **Impact:** Medium
@@ -124,7 +124,7 @@ public class ShellModeManager
 - Separate shell command history
 - Direct command execution without AI
 
-#### 5. Tool Approval Workflow
+#### 3.2.2. Tool Approval Workflow
 **Priority:** High  
 **Effort:** 2 weeks  
 **Impact:** Medium
@@ -145,7 +145,7 @@ public class ToolApprovalService
 - y/n/a (yes/no/always) options
 - Visual tool progress indicators
 
-#### 6. Enhanced Input Features
+#### 3.2.3. Enhanced Input Features
 **Priority:** Medium-High  
 **Effort:** 1-2 weeks  
 **Impact:** Medium
@@ -156,9 +156,9 @@ public class ToolApprovalService
 - Undo/redo functionality (Ctrl+Z/Y)
 - Word-based navigation (Ctrl+Left/Right)
 
-### Phase 3: Polish & Enhancement (Sprint 5-6)
+### 3.3. Phase 3: Polish & Enhancement (Sprint 5-6)
 
-#### 7. Theme System
+#### 3.3.1. Theme System
 **Priority:** Medium  
 **Effort:** 1-2 weeks  
 **Impact:** Low-Medium
@@ -174,7 +174,7 @@ public class ThemeManager
 }
 ```
 
-#### 8. Rich Message Rendering
+#### 3.3.2. Rich Message Rendering
 **Priority:** Medium  
 **Effort:** 2-3 weeks  
 **Impact:** Medium
@@ -185,7 +185,7 @@ public class ThemeManager
 - Enhanced visual hierarchy
 - Emoji and Unicode support
 
-#### 9. Memory/Context Management
+#### 3.3.3. Memory/Context Management
 **Priority:** Medium  
 **Effort:** 2 weeks  
 **Impact:** Medium
@@ -196,11 +196,11 @@ public class ThemeManager
 - Memory refresh commands
 - Project-specific configurations
 
-## Technical Implementation Strategy
+## 4. Technical Implementation Strategy
 
-### Architecture Enhancements
+### 4.1. Architecture Enhancements
 
-#### 1. Component Modularity
+#### 4.1.1. Component Modularity
 ```csharp
 // Enhanced service registration
 services.AddSingleton<ITextBuffer, TextBuffer>();
@@ -210,7 +210,7 @@ services.AddSingleton<IShellModeManager, ShellModeManager>();
 services.AddSingleton<IThemeManager, ThemeManager>();
 ```
 
-#### 2. Event-Driven Architecture
+#### 4.1.2. Event-Driven Architecture
 ```csharp
 // Enhanced event system
 public interface IInputEventHandler
@@ -221,7 +221,7 @@ public interface IInputEventHandler
 }
 ```
 
-#### 3. State Management Enhancement
+#### 4.1.3. State Management Enhancement
 ```csharp
 // Enhanced state management
 public enum ChatState
@@ -235,26 +235,26 @@ public enum ChatState
 }
 ```
 
-### Performance Considerations
+### 4.2. Performance Considerations
 
-#### 1. Text Buffer Optimization
+#### 4.2.1. Text Buffer Optimization
 - Efficient string manipulation for large inputs
 - Lazy rendering for long text content
 - Memory pooling for frequent allocations
 
-#### 2. Autocomplete Performance
+#### 4.2.2. Autocomplete Performance
 - Async file system operations
 - Caching for frequently accessed directories
 - Debounced input handling
 
-#### 3. Rendering Optimization
+#### 4.2.3. Rendering Optimization
 - Minimal redraws for cursor movement
 - Efficient diff-based updates
 - Background processing for non-critical updates
 
-## Testing Strategy
+## 5. Testing Strategy
 
-### 1. Component Testing
+### 5.1. Component Testing
 ```csharp
 [Fact]
 public async Task TextBuffer_MultilineInput_HandlesCorrectly()
@@ -268,56 +268,56 @@ public async Task TextBuffer_MultilineInput_HandlesCorrectly()
 }
 ```
 
-### 2. Integration Testing
+### 5.2. Integration Testing
 - End-to-end user workflows
 - Keyboard shortcut combinations
 - File system integration tests
 
-### 3. Performance Testing
+### 5.3. Performance Testing
 - Input latency measurements
 - Memory usage profiling
 - Startup time benchmarks
 
-## Success Metrics
+## 6. Success Metrics
 
-### Phase 1 Success Criteria
+### 6.1. Phase 1 Success Criteria
 - [ ] Multi-line input with proper cursor navigation
 - [ ] File autocomplete with dropdown UI
 - [ ] External editor integration working
 - [ ] User can edit complex prompts efficiently
 
-### Phase 2 Success Criteria
+### 6.2. Phase 2 Success Criteria
 - [ ] Shell mode toggle functional
 - [ ] Tool approval workflow implemented
 - [ ] Enhanced input features working
 - [ ] Feature parity reaches 80% vs Gemini-CLI
 
-### Phase 3 Success Criteria
+### 6.3. Phase 3 Success Criteria
 - [ ] Theme system with multiple options
 - [ ] Rich markdown rendering
 - [ ] Memory management system
 - [ ] Feature parity reaches 90% vs Gemini-CLI
 
-## Resource Requirements
+## 7. Resource Requirements
 
-### Development Team
+### 7.1. Development Team
 - **Lead Developer**: Full-time for architecture and complex features
 - **UI Developer**: Part-time for visual components and theming
 - **QA Engineer**: Part-time for testing and validation
 
-### Timeline
+### 7.2. Timeline
 - **Phase 1**: 6-8 weeks (Critical foundations)
 - **Phase 2**: 4-6 weeks (Advanced features)
 - **Phase 3**: 4-6 weeks (Polish and enhancement)
 - **Total**: 14-20 weeks to achieve 90% feature parity
 
-### Technology Investments
+### 7.3. Technology Investments
 - Enhanced Spectre.Console usage patterns
 - Custom component library development
 - Performance profiling tools
 - Automated testing infrastructure
 
-## Conclusion
+## 8. Conclusion
 
 MaxBot's .NET foundation provides significant advantages in performance and maintainability. By systematically addressing the identified UX gaps, MaxBot can become a compelling alternative to Gemini-CLI while leveraging the .NET ecosystem's strengths.
 
